@@ -9,9 +9,13 @@
        action and nothing here posts to Buttondown: since 2026-10-14 every
        Weekly Thing signup passes Cloudflare Turnstile, and a form straight to
        Buttondown is the path the bot signups used. data/signup.json holds
-       the API, the public Turnstile site key and the ref (source:blog in
-       Buttondown); the placement is blog-home or blog-post, the sources
-       /auth knows. Without JavaScript, or without data/signup.json, the
+       the API, the public Turnstile site key, the Turnstile mode and the ref
+       (source:blog in Buttondown); the placement is blog-home or blog-post,
+       the sources /auth knows. turnstile_mode says what the Librarian does
+       with a post that has no token: "enforce" (as it does for this card
+       today) refuses it, so the card holds its button until the widget gives
+       one; "observe" lets it through, so the card frees the button and says
+       why there is no token (2.0.45, js/subscribe.js). Without JavaScript, or without data/signup.json, the
        Subscribe button goes to the Weekly Thing's form as before, with
        ?ref=www-card like the card's other link. */ -}}
 {{- $sites := partialCached "sites-by-id.html" "sites" -}}
@@ -19,7 +23,7 @@
 {{- $signup := hugo.Data.signup -}}
 {{- with $sites.weekly }}{{ with .subscribe_url }}
 {{- $wt := $sites.weekly }}
-<section id="subscribe" class="subscribe-card subscribe-card--{{ $variant }}" aria-labelledby="subscribe-title" data-pagefind-ignore{{ with $signup }} data-signup data-api="{{ .api }}" data-site-key="{{ .turnstile_site_key }}" data-ref="{{ .ref }}" data-source="{{ cond (eq $variant "hero") "blog-home" "blog-post" }}"{{ end }}>
+<section id="subscribe" class="subscribe-card subscribe-card--{{ $variant }}" aria-labelledby="subscribe-title" data-pagefind-ignore{{ with $signup }} data-signup data-api="{{ .api }}" data-site-key="{{ .turnstile_site_key }}" data-turnstile-mode="{{ .turnstile_mode | default "enforce" }}" data-ref="{{ .ref }}" data-source="{{ cond (eq $variant "hero") "blog-home" "blog-post" }}"{{ end }}>
   {{- if eq $variant "hero" }}
   <p class="subscribe-card__kicker">Weekend reading since 2017</p>
   <h2 id="subscribe-title" class="subscribe-card__title">{{ $wt.name }}</h2>

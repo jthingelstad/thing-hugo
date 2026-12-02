@@ -51,8 +51,12 @@ Thingelstad's blog on [micro.blog](https://micro.blog). It is a micro.blog
   of everything live on thingelstad.xyz), and an "Also from Jamie" footer,
   from `data/sites.json`.
 - **Weekly Thing signup:** the card takes the address and asks the Librarian's
-  `/auth`, with Cloudflare Turnstile loaded once a reader starts on the form;
-  without JavaScript its button goes to the Weekly Thing's own form.
+  `/auth`, with Cloudflare Turnstile loaded once a reader starts on the form.
+  The widget is then always shown, and the button follows it: held until the
+  widget gives a token, with any check that can't run said on the card before
+  a press (`turnstile_mode` in `data/signup.json`: `enforce` keeps the button
+  held then, `observe` frees it). Without JavaScript its button goes to the
+  Weekly Thing's own form.
 - **Minimal:** two stylesheets (the tokens and the theme), built from CSS
   custom properties and cache-busted with `?v=`. Scripts: the phone menu, the
   rail's lists, Pagefind on the Search page, the signup, On This Day,
@@ -179,7 +183,7 @@ config.json                   llmstxt output, ten micro.blog home outputs + llms
 plugin.json                   micro.blog plug-in manifest and settings fields
 data/release.json             the release version, the CSS/JS cache buster
 data/pins.json                plug-in scripts held to one version and hash
-data/signup.json              the Weekly Thing signup's API, Turnstile key and ref
+data/signup.json              the Weekly Thing signup's API, Turnstile key and mode, and ref
 data/year-photos.json         photos the /archive/ year tiles pass over
 data/transcripts.json         each micro.blog transcript page and the post it is of
 data/sites.json               Jamie's sites (generated copy)
