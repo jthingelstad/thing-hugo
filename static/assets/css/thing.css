@@ -1432,8 +1432,23 @@ a.tinylytics_webring { text-decoration: none; }
   cursor: pointer;
 }
 .subscribe-card__form .subscribe-card__button:disabled { cursor: progress; }
+.subscribe-card__form .subscribe-card__button[data-held] { opacity: 0.6; cursor: default; }
 .subscribe-card--hero .subscribe-card__form > * { flex: 1 1 100%; }
 .subscribe-card__check:not(:empty) { margin-top: var(--space-3); }
+/* Turnstile (2.0.45): the slot keeps the widget's height once it is asked
+   for (none while the script hasn't come), and the words under it are
+   quiet while it works and drawn as an error when the button is held for
+   good. White on the blue, as the card's other small lines. */
+.subscribe-card__check[data-turnstile="on"] { margin-top: var(--space-3); min-height: 65px; }
+.subscribe-card__check[data-turnstile="on"][data-size="compact"] { min-height: 140px; }
+.subscribe-card__note { margin-top: var(--space-2); font-size: var(--font-size-small); line-height: 1.5; }
+.subscribe-card__note[data-kind="stop"] {
+  margin-top: var(--space-3);
+  padding: 0.75rem 0.875rem;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-strong);
+}
 .subscribe-card__status:not(:empty) { margin-top: var(--space-3); font-size: var(--font-size-small); font-weight: var(--weight-strong); line-height: 1.5; }
 .subscribe-card__status button {
   margin-left: 0.25em;

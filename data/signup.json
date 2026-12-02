@@ -1,5 +1,6 @@
 {
   "api": "https://librarian.thingelstad.com",
   "turnstile_site_key": "0x4AAAAAAFWqGqZVkNAWfIQn",
+  "turnstile_mode": "enforce",
   "ref": "blog"
 }
