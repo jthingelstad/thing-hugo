@@ -123,9 +123,10 @@
       timer = window.setTimeout(giveUp, GIVE_UP);
     }
 
+    // Drawn even when the script came after the card said it never arrived:
+    // a token from it frees the button all the same.
     function render(api) {
       loaded = true;
-      if (state.final) return;
       var compact = slot.clientWidth > 0 && slot.clientWidth < 300;
       slot.setAttribute('data-size', compact ? 'compact' : 'flexible');
       try {
