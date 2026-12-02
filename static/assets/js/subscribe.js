@@ -118,8 +118,13 @@
       stop(lastError || (loaded ? 'solving-timeout' : 'loading-timeout'));
     }
 
-    function arm() {
+    function disarm() {
       if (timer) window.clearTimeout(timer);
+      timer = 0;
+    }
+
+    function arm() {
+      disarm();
       timer = window.setTimeout(giveUp, GIVE_UP);
     }
 
@@ -144,11 +149,20 @@
             state.final = '';
             state.interactive = false;
             lastError = '';
+            // The wait ends with the token.
+            disarm();
             show();
           },
           'expired-callback': function () { state.token = ''; show(); arm(); },
-          'before-interactive-callback': function () { state.interactive = true; show(); },
-          'after-interactive-callback': function () { state.interactive = false; show(); },
+          // A checkbox that shows after the wait ran out means the check
+          // can go on: the words follow the widget, and the wait runs again
+          // for whatever comes after the checkbox.
+          'before-interactive-callback': function () { state.interactive = true; state.final = ''; arm(); show(); },
+          'after-interactive-callback': function () {
+            state.interactive = false;
+            if (!state.token && !state.final) arm();
+            show();
+          },
           'unsupported-callback': function () { stop('unsupported'); },
           'error-callback': function (code) {
             // Remembered, while Cloudflare's own retry may still bring a
@@ -159,6 +173,10 @@
             state.interactive = false;
             lastError = 'error:' + clean;
             if (FINAL_CODES.indexOf(clean) !== -1) state.final = lastError;
+            // A retry after a token had come gets a wait of its own, so one
+            // that stalls is said too. A wait that is running is left
+            // alone: errors that keep coming must not push its end away.
+            else if (!timer && !state.final) arm();
             show();
             return false;
           }
