@@ -223,6 +223,10 @@
     var label = button.textContent;
     var sending = false;
     var followUp = null;
+    // The address the last press checked: its subscribe, Resend or
+    // Resubscribe goes to it, whatever the field says by then (the
+    // Librarian binds a token's verdict to the first address it saw).
+    var checked = '';
     var told = '';
 
     // The words under the widget (created here, so the card without scripts
@@ -320,7 +324,7 @@
     // One /auth call with the press's token (none only in observe, when the
     // check can't run). A refusal is counted and said, never retried here.
     function ask(action, token) {
-      var body = { action: action, email: email(), source: source };
+      var body = { action: action, email: checked, source: source };
       if (action === 'subscribe' || action === 'resend_confirmation') {
         body.attribution = {
           ref: ref,
@@ -405,6 +409,7 @@
       }
       if (!free()) return;
       var token = check.state.token;
+      checked = email();
       say('');
       busy('Checking…');
       ask('check', token).then(function (result) {
