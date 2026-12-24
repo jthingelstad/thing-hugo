@@ -33,7 +33,7 @@ Personal blog of {{ site.Params.author.name | default site.Title }}, writing on 
 ## Recent posts
 
 {{ range first $recent (where $posts "Title" "!=" "").ByDate.Reverse -}}
-- [{{ partial "llms-name.html" .Title }}]({{ .Permalink }}): {{ (partial "local-date.html" .).Format "2006-01-02" }}{{ with .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}. {{ . | truncate 160 }}{{ end }}
+- [{{ partial "llms-name.html" .Title }}]({{ .Permalink }}): {{ (partial "local-date.html" .).Format "2006-01-02" }}{{ with .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}. {{ . | truncate 160 | htmlUnescape }}{{ end }}
 {{ end }}
 {{- with site.Taxonomies.categories.featured }}
 

@@ -124,7 +124,7 @@ single-line inputs, so lists are comma-separated.
 | `on_this_day_feed` | `on` | Any text shows On This Day in the rail; blank turns it off |
 | `on_this_day_path` | `/on-this-day/` | The full On This Day page |
 | `featured_category` | `Featured` | Category whose camera photos lead each year's tile on `/archive/` |
-| `photo_proxy` | micro.blog's resizer | Thumbnails of `/uploads/` photos; `off` uses the originals |
+| `photo_proxy` | `<baseURL>resize/` | Thumbnails of `/uploads/` photos; `off` uses the originals |
 | `llmstxt_recent` | `50` | Recent titled posts listed in `/llms.txt` |
 | `tinylytics_id` | the blog's site id | Tinylytics site id (`data-site` on Tinylytics' one script tag); blank turns Tinylytics and Kudos off. Hits, Kudos, countries, events and the rest are set in the site's Tinylytics settings |
 
