@@ -130,7 +130,6 @@
     say('Looking back at ' + label(day) + '…');
     fetch(root.getAttribute('data-otd') + day + '.json')
       .then(function (r) {
-        if (r.status === 404) return [];
         if (!r.ok) throw new Error(r.status);
         return r.json();
       })
@@ -166,7 +165,7 @@
         });
       })
       .catch(function () {
-        say('On This Day didn’t load.', true);
+        say('On This Day didn’t load. Try again in a few minutes.', true);
       });
   }
 

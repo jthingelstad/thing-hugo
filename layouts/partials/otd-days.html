@@ -9,10 +9,19 @@
        js/on-this-day.js draws the page from them and js/sites.js the
        rail's picks; both put photos through the resizer themselves. Built
        once a build: call it as partialCached "otd-days.html" "otd". It
-       returns the files' folder. */ -}}
+       returns the files' folder.
+       When Jamie posts, micro.blog first builds the blog from a few years
+       of posts, and from all of them minutes later. The day files of that
+       first build would list only those years, so a build with fewer posts
+       than data/full_build.json says writes none, and micro.blog leaves the
+       last full build's in place. The fullBuildPosts param overrides the
+       number (scripts/check.sh sets 1 for its sample). */ -}}
 {{- $typeName := site.Params.contentTypeName | default "post" -}}
 {{- $days := newScratch -}}
-{{- range (where site.RegularPages "Type" $typeName).ByDate -}}
+{{- $posts := where site.RegularPages "Type" $typeName -}}
+{{- $full := int (site.Params.fullBuildPosts | default hugo.Data.full_build.posts) -}}
+{{- if ge (len $posts) $full -}}
+{{- range $posts.ByDate -}}
   {{- $title := .Title | plainify | htmlUnescape | strings.TrimSpace -}}
   {{- $text := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
   {{- $text = truncate (cond (ne $title "") 200 280) "…" $text | htmlUnescape -}}
@@ -21,5 +30,6 @@
 {{- end -}}
 {{- range $day, $posts := $days.Values -}}
   {{- (resources.FromString (printf "otd/%s.json" $day) (jsonify $posts)).Publish -}}
+{{- end -}}
 {{- end -}}
 {{- return ("otd/" | relURL) -}}
