@@ -1,7 +1,8 @@
 {
   "labels": {
     "/lookup/": "See it in the kaleidoscope",
-    "/horizon/": "See it in One Horizon"
+    "/horizon/": "See it in One Horizon",
+    "/hikes/": "Walk this hike in 3D"
   },
   "posts": {
     "/2014/07/24/111352.html": "/horizon/#2014-07-24",
@@ -36,13 +37,23 @@
     "/2022/12/17/these-tall-pines.html": "/lookup/#2022-12-17",
     "/2023/04/13/the-ice-is.html": "/horizon/#2023-04-13",
     "/2023/06/25/ominous.html": "/lookup/#2023-06-25",
+    "/2023/07/04/independence-day-hike.html": "/hikes/?hike=murphy",
     "/2023/07/08/look-up.html": "/lookup/#2023-07-08",
+    "/2023/07/16/hiking-scuol-to.html": "/hikes/?hike=scuol-guarda",
+    "/2023/07/17/hiking-guarda-outnback.html": "/hikes/?hike=guarda-tuoi",
+    "/2023/07/18/hike-to-segantini.html": "/hikes/?hike=segantini",
+    "/2023/07/20/sils-maria-maloja.html": "/hikes/?hike=sils-maloja",
+    "/2023/07/21/hike-to-soglio.html": "/hikes/?hike=soglio",
     "/2023/09/16/it-is-always.html": "/horizon/#2023-09-16",
     "/2023/09/16/look-up.html": "/lookup/#2023-09-16",
     "/2023/10/08/look-up.html": "/lookup/#2023-10-08",
     "/2024/02/29/winter-on-the.html": "/horizon/#2024-02-29",
     "/2024/04/13/look-up.html": "/lookup/#2024-04-13",
+    "/2024/06/04/hike-the-gap.html": "/hikes/?hike=gap-of-dunloe",
     "/2024/06/05/ballybunion-beach-day.html": "/horizon/#2024-06-05",
+    "/2024/06/08/hiking-the-cliffs.html": "/hikes/?hike=cliffs-of-moher",
+    "/2024/06/10/sliabh-league-hike.html": "/hikes/?hike=sliabh-liag",
+    "/2024/06/12/giants-causeway.html": "/hikes/?hike=giants-causeway",
     "/2024/07/14/stopped-to-say.html": "/horizon/#2024-07-14",
     "/2024/12/15/the-ice-and.html": "/horizon/#2024-12-15",
     "/2025/03/30/sunset-on-the-gulf.html": "/horizon/#2025-03-30",
@@ -52,7 +63,9 @@
     "/2025/07/05/quiet-evening-on-cannon-lake.html": "/horizon/#2025-07-05",
     "/2025/07/11/look-up.html": "/lookup/#2025-07-11",
     "/2025/08/12/sunset-on-sugar-lake.html": "/horizon/#2025-08-12",
+    "/2025/10/11/we-had-a-great-hike.html": "/hikes/?hike=oberg",
     "/2025/10/12/sunrise-on-duluth-harbor.html": "/horizon/#2025-10-12",
+    "/2025/11/02/mile-hike.html": "/hikes/?hike=lebanon-hills",
     "/2026/05/24/look-up.html": "/lookup/#2026-05-24",
     "/2026/09/05/gentle-wind-pushing-mist-across.html": "/horizon/#2026-09-05"
   }

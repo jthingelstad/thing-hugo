@@ -1,5 +1,5 @@
 {{- /* The pill row under a post: Kudos, the reply plug-ins, See it in
-       the kaleidoscope or One Horizon, Explore with Thingy.
+       the kaleidoscope or One Horizon, Walk this hike in 3D, Explore with Thingy.
 
        Kudos is the theme's own Tinylytics (partials/tinylytics.html), shown
        when a Tinylytics id is set or the old plug-in is still installed; the
@@ -12,9 +12,11 @@
        Thingy URL from data/sites.json, with &ref=www-post.
 
        A post whose photo is on Look Up (/lookup/) or One Horizon (/horizon/)
-       links to that photo there (2.0.48). data/photo_pages.json lists the
-       posts; those two pages are static files on micro.blog, not in this
-       theme, so a photo added to one is added there too. */ -}}
+       links to that photo there (2.0.48), and a post about a hike on the
+       hikes page (/hikes/) opens that hike in 3D (2.0.50).
+       data/photo_pages.json lists the posts; those pages are static files on
+       micro.blog, not in this theme, so a photo or a hike added to one is
+       added there too. */ -}}
 {{- $thingy := "" -}}
 {{- range hugo.Data.sites.sites }}{{ if eq .id "thingy" }}{{ $thingy = .url }}{{ end }}{{ end -}}
 <ul class="reply-buttons" data-pagefind-ignore>
@@ -29,7 +31,7 @@
   {{- end }}
   {{- $photoPages := hugo.Data.photo_pages }}
   {{- with index $photoPages.posts .RelPermalink }}
-  <li><a class="see-photo" href="{{ . }}">{{ index $photoPages.labels (index (split . "#") 0) }}</a></li>
+  <li><a class="see-photo" href="{{ . }}">{{ index $photoPages.labels (index (findRE `^[^#?]+` . 1) 0) }}</a></li>
   {{- end }}
   {{- with $thingy }}
   <li><a class="explore-with-thingy" href="{{ partial "ref-url.html" (dict "url" (printf "%s/chat/?explore=%s" (strings.TrimSuffix "/" .) ($.Permalink | urlquery)) "place" "post") }}" data-tinylytics-event="thingy.explore" data-tinylytics-event-value="{{ $.RelPermalink }}">Explore with Thingy</a></li>
