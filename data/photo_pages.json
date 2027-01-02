@@ -2,7 +2,8 @@
   "labels": {
     "/lookup/": "See it in the kaleidoscope",
     "/horizon/": "See it in One Horizon",
-    "/hikes/": "Walk this hike in 3D"
+    "/hikes/": "Walk this hike in 3D",
+    "/barcelona/": "See the whole day on a map"
   },
   "posts": {
     "/2014/07/24/111352.html": "/horizon/#2014-07-24",
@@ -66,6 +67,7 @@
     "/2025/10/11/we-had-a-great-hike.html": "/hikes/?hike=oberg",
     "/2025/10/12/sunrise-on-duluth-harbor.html": "/horizon/#2025-10-12",
     "/2025/11/02/mile-hike.html": "/hikes/?hike=lebanon-hills",
+    "/2026/03/28/escape-in-europe-day.html": "/barcelona/",
     "/2026/05/24/look-up.html": "/lookup/#2026-05-24",
     "/2026/09/05/gentle-wind-pushing-mist-across.html": "/horizon/#2026-09-05"
   }
